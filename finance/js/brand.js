@@ -13,7 +13,7 @@ const FALLBACK = {
   color: '#910029',
   storagePrefix: 'studio-finance',
   wordmarkStyle: 'script',
-  ui: 'modern',
+  ui: 'classic',
   logo: '',
 };
 

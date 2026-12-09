@@ -191,8 +191,10 @@ function chartHtml(state, range, left) {
     const p1 = points[i];
     const p2 = points[i + 1];
     const p3 = points[i + 2] || p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    // Опорные точки не выходят за рамку графика, чтобы линия не вылезала.
+    const fit = (y) => Math.min(height, Math.max(0, y));
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, fit(p1[1] + (p2[1] - p0[1]) / 6)];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, fit(p2[1] - (p3[1] - p1[1]) / 6)];
     line += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
   }
   const area = `${line} L${width} ${height} L0 ${height} Z`;
@@ -205,7 +207,6 @@ function chartHtml(state, range, left) {
   </svg>`;
 }
 
-// Кружок с буквами в списке операций — как в банковской выписке.
 function openCustomPeriod() {
   const range = currentRange();
   openForm({
