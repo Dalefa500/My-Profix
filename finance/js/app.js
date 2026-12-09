@@ -161,6 +161,13 @@ function renderAuth(error = '') {
 
 function shellHtml() {
   const state = store.getState();
+  // Тому, кто только смотрит, «+» не нужен — на его месте вкладка «Клиенты»,
+  // чтобы в панели не было пустого места.
+  const clientsTab = ALL_TABS.find((tab) => tab.href === '#/clients');
+  const viewerTab = html`<a class="tabbar__item tabbar__item--viewer" href="${clientsTab.href}" data-tab="${clientsTab.href}">
+          ${raw(ICONS[clientsTab.icon])}
+          ${clientsTab.label}
+        </a>`;
   return html`
     <header class="topbar">
       <div class="topbar__side">
@@ -187,7 +194,7 @@ function shellHtml() {
     ${raw(MODERN_UI ? '' : '<button class="fab" data-quick aria-label="Быстрое действие">+</button>')}
     <nav class="tabbar" data-brand="${state.settings.companyName || BRAND.companyName}">
       ${raw(TABS.map((tab, index) => html`
-        ${raw(MODERN_UI && index === Math.floor(TABS.length / 2) ? `<button class="tabbar__plus" data-quick aria-label="Добавить">${ICONS.plus}</button>` : '')}
+        ${raw(MODERN_UI && index === Math.floor(TABS.length / 2) ? `<button class="tabbar__plus" data-quick aria-label="Добавить">${ICONS.plus}</button>${viewerTab}` : '')}
         <a class="tabbar__item" href="${tab.href}" data-tab="${tab.href}">
           ${raw(ICONS[tab.icon])}
           ${tab.label}
@@ -410,7 +417,7 @@ function renderView() {
   if (tabbar) tabbar.dataset.brand = store.getState().settings.companyName || BRAND.companyName;
 
   for (const tab of document.querySelectorAll('[data-tab]')) {
-    const config = TABS.find((item) => item.href === tab.dataset.tab);
+    const config = ALL_TABS.find((item) => item.href === tab.dataset.tab);
     tab.classList.toggle('is-active', config.match.includes(router.currentRoute().pattern));
   }
 

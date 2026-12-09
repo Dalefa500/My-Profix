@@ -1571,12 +1571,16 @@ a.hero__note { display: block; color: #fff; font-weight: 600; text-decoration: n
 /* Нижнее меню: плавающая панель, четыре раздела и «+» посередине. */
 @media (max-width: 959px) {
   [data-ui="modern"] .app {
-    padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 34px);
+    padding-bottom: calc(var(--tabbar) + max(8px, env(safe-area-inset-bottom) - 20px) + 24px);
+  }
+  [data-ui="modern"] .toast {
+    bottom: calc(var(--tabbar) + max(8px, env(safe-area-inset-bottom) - 20px) + 16px);
   }
   [data-ui="modern"] .tabbar {
-    left: 14px;
-    right: 14px;
-    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    left: 12px;
+    right: 12px;
+    /* Панель опущена к самому низу: на iPhone — сразу над полоской «домой». */
+    bottom: max(8px, calc(env(safe-area-inset-bottom) - 20px));
     height: var(--tabbar);
     padding: 0 6px;
     grid-template-columns: repeat(5, 1fr);
@@ -1617,7 +1621,9 @@ a.hero__note { display: block; color: #fff; font-weight: 600; text-decoration: n
 }
 [data-ui="modern"] .tabbar__plus:active { transform: scale(0.88); transition-duration: 0.06s; }
 [data-ui="modern"] .tabbar__plus svg { width: 26px; height: 26px; }
-.is-viewer .tabbar__plus { visibility: hidden; }
+.tabbar__item--viewer { display: none !important; }
+[data-ui="modern"].is-viewer .tabbar__plus { display: none; }
+.is-viewer .tabbar__item--viewer { display: flex !important; }
 /* На компьютере меню — колонка слева, «+» в ней — широкой кнопкой. */
 @media (min-width: 960px) {
   [data-ui="modern"] .tabbar__plus { order: 1; justify-self: stretch; width: auto; height: 44px; border-radius: 11px; margin-top: 10px; }
