@@ -7,7 +7,9 @@
 
 import { html, raw, money } from '../ui.js';
 
-export function heroBlock(totals, label, owedBase = 0) {
+// extra — только для обновлённого вида главной: сравнение с прошлым
+// периодом (deltaHtml) и график накопленного итога (chartHtml).
+export function heroBlock(totals, label, owedBase = 0, extra = {}) {
   const took = totals.drawBase > 0;
   const invested = totals.investBase > 0;
   const repaid = totals.repayBase > 0;
@@ -16,6 +18,8 @@ export function heroBlock(totals, label, owedBase = 0) {
     <div class="hero">
       <span class="hero__label">${showLeft ? 'Осталось в студии' : 'Прибыль'} · ${label}</span>
       <div class="hero__value">${money(showLeft ? totals.leftBase : totals.profitBase)}</div>
+      ${extra.deltaHtml ? raw(extra.deltaHtml) : ''}
+      ${extra.chartHtml ? raw(extra.chartHtml) : ''}
       <div class="hero__row">
         <span class="hero__cell">Доход<b>${money(totals.incomeBase)}</b></span>
         <span class="hero__cell">Расход<b>${totals.expenseBase > 0 ? '−' : ''}${money(totals.expenseBase)}</b></span>

@@ -17,6 +17,7 @@ import * as actions from '../actions.js';
 import { refresh } from '../refresh.js';
 import { openReport } from '../report.js';
 import { go, leave } from '../router.js';
+import { profileAvatar, photoButtons, bindPhoto, rowAvatar } from '../photo.js';
 
 const PERIODS = [
   { value: 'month', label: 'Месяц' },
@@ -66,6 +67,7 @@ export default function founders() {
       ${investors.length ? raw(html`
         <div class="list">${raw(investors.map((row) => html`
           <a class="row" href="#/founders/${row.founder.id}">
+            ${raw(rowAvatar(row.founder, 'info'))}
             <div class="row__main">
               <span class="row__title">${row.founder.name}</span>
               <span class="row__subtitle">${row.investedBase > 0 || row.repaidBase > 0
@@ -125,6 +127,7 @@ export default function founders() {
       ${summary.rows.length
         ? raw(html`<div class="list">${raw(summary.rows.map((row) => html`
           <a class="row" href="#/founders/${row.founder.id}">
+            ${raw(rowAvatar(row.founder, 'info'))}
             <div class="row__main">
               <span class="row__title">${row.founder.name}</span>
               <span class="row__subtitle">${row.founder.role || 'Коллега'}
@@ -181,6 +184,7 @@ export function founderDetail(params) {
 
   const body = html`
     <div class="card">
+      ${raw(profileAvatar(founder, 'info'))}
       <h2>${founder.name}</h2>
       <p class="muted">${founder.role || 'Коллега'}</p>
       ${founder.note ? raw(html`<p class="muted">${founder.note}</p>`) : ''}
@@ -188,6 +192,7 @@ export function founderDetail(params) {
         <button class="btn btn--sm" data-act="edit">Изменить</button>
         <button class="btn btn--sm btn--ghost" data-act="delete">Удалить</button>
         <button class="btn btn--sm btn--ghost" data-report>Отчёт PDF</button>
+        ${raw(photoButtons(founder))}
       </div>
     </div>
 
@@ -244,6 +249,7 @@ export function founderDetail(params) {
         ? { type: 'founder', id: founder.id }
         : { type: 'founder', id: founder.id, from: range.from, to: range.to });
       root.querySelector('[data-act="edit"]').onclick = () => forms.openFounderForm(founder.id, refresh);
+      bindPhoto(root, 'founders', founder, refresh);
       root.querySelector('[data-act="add-invest"]').onclick = () => forms.openDrawForm(founder.id, null, refresh, 'invest');
       root.querySelector('[data-act="add-repay"]')?.addEventListener('click', () => forms.openDrawForm(founder.id, null, refresh, 'repay'));
       root.querySelector('[data-act="add-draw"]').onclick = () => forms.openDrawForm(founder.id, null, refresh, 'draw');

@@ -6,6 +6,7 @@ import { employeeFinance } from '../calc.js';
 import { formatRate, formatAmount } from '../money.js';
 import * as forms from '../forms.js';
 import { refresh } from '../refresh.js';
+import { rowAvatar } from '../photo.js';
 
 const filters = { query: '', type: 'all' };
 
@@ -36,6 +37,7 @@ export default function employees() {
         : formatRate(employee.rate, employee.rateCurrency);
     return html`
       <a class="row" href="#/employees/${employee.id}">
+        ${raw(rowAvatar(employee, 'info'))}
         <div class="row__main">
           <span class="row__title">${employee.name}</span>
           <span class="row__subtitle">${employee.position || ({ fixed: 'Штатный', percent: 'На проценте' }[employee.payType] || 'Сдельный')} · ${payLabel}</span>

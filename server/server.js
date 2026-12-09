@@ -36,6 +36,8 @@ const PASSKEY_FILE = 'passkeys.json';
 const COOKIE = config.cookie;
 const APP_DIR = path.join(ROOT, 'finance');
 const MAX_BODY = 4 * 1024 * 1024;
+const PHOTO_DIR = path.join(DATA_DIR, 'photos');
+const PHOTO_MAX_BYTES = 1024 * 1024;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -587,6 +589,46 @@ async function handleApi(req, res, url) {
       'Cache-Control': 'no-store',
     });
     return res.end(report.buffer);
+  }
+
+  // Фотографии клиентов, сотрудников и коллег. Хранятся отдельными файлами
+  // в папке данных (их забирает и ежедневная копия), а в самих данных у
+  // записи остаётся только имя файла — так синхронизация не тяжелеет.
+  if (route === '/photos' && req.method === 'POST') {
+    if (!canEdit(user)) {
+      return send(res, 403, { error: 'У вас доступ только для просмотра' });
+    }
+    const body = await readBody(req);
+    const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(body.image || ''));
+    const bytes = match ? Buffer.from(match[1], 'base64') : null;
+    if (!bytes || bytes.length < 100 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) {
+      return send(res, 400, { error: 'Нужна фотография в формате JPEG' });
+    }
+    if (bytes.length > PHOTO_MAX_BYTES) {
+      return send(res, 413, { error: 'Фотография слишком большая' });
+    }
+    const id = randomBytes(12).toString('hex');
+    await fs.mkdir(PHOTO_DIR, { recursive: true });
+    await fs.writeFile(path.join(PHOTO_DIR, `${id}.jpg`), bytes, { mode: 0o640 });
+    return send(res, 200, { id });
+  }
+
+  const photo = /^\/photos\/([a-f0-9]{24})$/.exec(route);
+  if (photo && req.method === 'GET') {
+    let bytes;
+    try {
+      bytes = await fs.readFile(path.join(PHOTO_DIR, `${photo[1]}.jpg`));
+    } catch {
+      return send(res, 404, { error: 'Фото не найдено' });
+    }
+    res.writeHead(200, {
+      'Content-Type': 'image/jpeg',
+      'Content-Length': bytes.length,
+      // Имя файла новое при каждой замене фото, поэтому его можно
+      // хранить в телефоне сколько угодно — но только у вошедшего.
+      'Cache-Control': 'private, max-age=31536000, immutable',
+    });
+    return res.end(bytes);
   }
 
   if (route === '/ops' && req.method === 'POST') {

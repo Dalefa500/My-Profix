@@ -1322,3 +1322,311 @@ a.hero__note { display: block; color: #fff; font-weight: 600; text-decoration: n
   .brand__name.is-plain { max-width: 36vw; }
   .topbar__side { max-width: calc(50% - 54px); }
 }
+
+/* ===================================================== обновлённый вид
+   Включается для компании настройкой BRAND_UI=modern (у Line Design — по
+   умолчанию): главная как в банковском приложении — крупная цифра прибыли
+   с графиком, плитки со значками, быстрые действия в ряд, операции
+   с кружками-буквами, плавающее нижнее меню с «+» посередине.
+   Прежний вид у остальных компаний этим блоком не затрагивается. */
+
+/* Тёмная тема — глубже и контрастнее. */
+:root[data-ui="modern"][data-theme="dark"] {
+  --bg: #111418;
+  --surface: #1a1e24;
+  --surface-2: #262b33;
+  --line: #2a3039;
+  --muted: #858e9b;
+  --accent: #c8143f;
+  --good: #3ddc97;
+  --good-soft: #10392c;
+  --warn: #f5b74a;
+  --warn-soft: #3d2d0f;
+  --danger: #ff6b81;
+  --danger-soft: #3a1420;
+  --info: #7aa7ff;
+  --info-soft: #1b2a44;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-ui="modern"]:not([data-theme]) {
+    --bg: #111418;
+    --surface: #1a1e24;
+    --surface-2: #262b33;
+    --line: #2a3039;
+    --muted: #858e9b;
+    --accent: #c8143f;
+    --good: #3ddc97;
+    --good-soft: #10392c;
+    --warn: #f5b74a;
+    --warn-soft: #3d2d0f;
+    --danger: #ff6b81;
+    --danger-soft: #3a1420;
+    --info: #7aa7ff;
+    --info-soft: #1b2a44;
+  }
+}
+:root[data-ui="modern"] { --radius: 20px; --radius-sm: 14px; --tabbar: 64px; }
+
+/* Шапка: без заглавных букв и разрядки, заголовок — обычным крупным шрифтом. */
+[data-ui="modern"] .topbar {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom-color: transparent;
+}
+[data-ui="modern"] .topbar__title h1 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+[data-ui="modern"] .topbar__title span { font-size: 12px; letter-spacing: 0; }
+/* На главной — приветствие: «Добрый вечер,» сверху, имя крупно под ним. */
+[data-ui="modern"] .is-greeting .topbar__title { display: flex; flex-direction: column-reverse; }
+[data-ui="modern"] .is-greeting .topbar__title h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+[data-ui="modern"] .is-greeting .topbar__title span { font-size: 12.5px; }
+/* Колокольчик и «Ещё» — мягкие кружки без обводки. */
+[data-ui="modern"] .icon-btn { background: var(--surface); border-color: transparent; }
+
+/* Фишки по всему приложению: без заглавных букв, мягче. */
+[data-ui="modern"] .chip {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* Переключатель периода на главной — единая плашка с бегунком. */
+[data-ui="modern"] .chips--segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: visible;
+}
+[data-ui="modern"] .chips--segmented .chip {
+  padding: 8px 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: center;
+}
+[data-ui="modern"] .chips--segmented .chip.is-active {
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+:root[data-ui="modern"][data-theme="light"] .chips--segmented .chip.is-active { background: #fff; }
+
+/* Курс — тонкой строкой, без разрядки. */
+[data-ui="modern"] .rate-bar {
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-color: transparent;
+  margin-bottom: 12px;
+}
+[data-ui="modern"] .rate-bar__label { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+
+/* Карточка прибыли: бордовое «сияние», крупная цифра, график. */
+[data-ui="modern"] .hero {
+  border-radius: 26px;
+  padding: 20px 20px 16px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #c21842 0%, #7d0a25 55%, #4a0617 100%);
+  box-shadow: 0 20px 40px -22px rgba(194, 24, 66, 0.6);
+}
+[data-ui="modern"] .hero__label { font-size: 13px; font-weight: 550; opacity: 0.78; }
+[data-ui="modern"] .hero__value { font-size: 42px; font-weight: 700; letter-spacing: -0.035em; margin-top: 4px; line-height: 1.1; }
+[data-ui="modern"] .hero__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+}
+[data-ui="modern"] .hero__chart {
+  display: block;
+  width: calc(100% + 8px);
+  height: 64px;
+  margin: 12px -4px 4px;
+  color: #fff;
+  overflow: visible;
+}
+[data-ui="modern"] .hero__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-top: 12px; }
+[data-ui="modern"] .hero__cell { font-size: 12.5px; opacity: 0.8; }
+[data-ui="modern"] .hero__cell b { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; opacity: 1; }
+[data-ui="modern"] .hero__note { opacity: 0.78; }
+
+/* Плитки «Ожидаем получить» и «К выплате». */
+[data-ui="modern"] .stat,
+[data-ui="modern"] .card {
+  background: var(--surface);
+  border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+[data-ui="modern"] .stat { padding: 14px; gap: 3px; }
+[data-ui="modern"] .stat__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+[data-ui="modern"] .stat__icon svg { width: 18px; height: 18px; stroke-width: 2; }
+[data-ui="modern"] .stat--good .stat__icon { background: var(--good-soft); color: var(--good); }
+[data-ui="modern"] .stat--warn .stat__icon { background: var(--warn-soft); color: var(--warn); }
+[data-ui="modern"] .stat__label { font-size: 12.5px; font-weight: 550; }
+[data-ui="modern"] .stat__value { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* Быстрые действия — ряд из четырёх кнопок со значками. */
+[data-ui="modern"] .quick--row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+[data-ui="modern"] .quick--row .quick__item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 4px;
+  border-radius: 18px;
+  background: var(--surface);
+  border-color: transparent;
+  box-shadow: none;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-ui="modern"] .quick--row .quick__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+[data-ui="modern"] .quick--row .quick__label { min-width: 0; overflow-wrap: anywhere; }
+
+/* Операции — с кружком-буквами слева, как в банковской выписке. */
+[data-ui="modern"] .avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+[data-ui="modern"] .avatar--good { background: var(--good-soft); color: var(--good); }
+[data-ui="modern"] .avatar--danger { background: var(--danger-soft); color: var(--danger); }
+[data-ui="modern"] .avatar--info { background: var(--info-soft); color: var(--info); }
+[data-ui="modern"] .avatar--neutral { background: var(--surface-2); color: var(--ink-2, var(--muted)); }
+/* Фотография вместо букв. */
+[data-ui="modern"] .avatar--photo { overflow: hidden; background: var(--surface-2); }
+[data-ui="modern"] .avatar--photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-ui="modern"] .avatar--lg { width: 76px; height: 76px; border-radius: 24px; font-size: 26px; }
+
+/* Большой аватар в карточке клиента, сотрудника, учредителя: нажать — выбрать фото. */
+[data-ui="modern"] .profile-photo {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ui="modern"] span.profile-photo { cursor: default; }
+[data-ui="modern"] .profile-photo__badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+[data-ui="modern"] .profile-photo__badge svg { width: 16px; height: 16px; }
+[data-ui="modern"] button.profile-photo:active .avatar { transform: scale(.96); }
+[data-ui="modern"] .row__title { font-weight: 550; }
+[data-ui="modern"] .section-title h2 { font-size: 17px; font-weight: 650; }
+
+/* Нижнее меню: плавающая панель, четыре раздела и «+» посередине. */
+@media (max-width: 959px) {
+  [data-ui="modern"] .app {
+    padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 34px);
+  }
+  [data-ui="modern"] .tabbar {
+    left: 14px;
+    right: 14px;
+    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    height: var(--tabbar);
+    padding: 0 6px;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    border: 0.5px solid var(--line);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.6);
+  }
+  [data-ui="modern"] .tabbar__item {
+    justify-content: center;
+    height: 100%;
+    padding-top: 0;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [data-ui="modern"] .tabbar__item svg { padding: 0; width: 22px; height: 22px; }
+  [data-ui="modern"] .tabbar__item.is-active { color: var(--ink); }
+  [data-ui="modern"] .tabbar__item.is-active svg { background: none; stroke-width: 2; }
+}
+[data-ui="modern"] .tabbar__plus {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+[data-ui="modern"] .tabbar__plus:active { transform: scale(0.88); transition-duration: 0.06s; }
+[data-ui="modern"] .tabbar__plus svg { width: 26px; height: 26px; }
+.is-viewer .tabbar__plus { visibility: hidden; }
+/* На компьютере меню — колонка слева, «+» в ней — широкой кнопкой. */
+@media (min-width: 960px) {
+  [data-ui="modern"] .tabbar__plus { order: 1; justify-self: stretch; width: auto; height: 44px; border-radius: 11px; margin-top: 10px; }
+  [data-ui="modern"] .tabbar__item { text-transform: none; letter-spacing: 0; }
+}
+/* Телефон повёрнут: панель прижата к низу, как раньше. */
+@media (orientation: landscape) and (max-height: 540px) and (hover: none) and (pointer: coarse) {
+  [data-ui="modern"] .tabbar { bottom: 6px; }
+  [data-ui="modern"] .viewport { bottom: calc(var(--tabbar) + 12px); }
+}
+/* Разделители в списках — прямые: у скруглённых строк линия загибалась. */
+[data-ui="modern"] .list .row { border-radius: 0; }

@@ -13,6 +13,7 @@ import { refresh } from '../refresh.js';
 import { go, leave } from '../router.js';
 import { openReport } from '../report.js';
 import { openOperation } from '../operation.js';
+import { profileAvatar, photoButtons, bindPhoto } from '../photo.js';
 
 function loansText(loans) {
   return loans.byCurrency.map((item) => formatAmount(item.amount, item.currency)).join(' + ');
@@ -99,6 +100,7 @@ export default function employeeDetail(params) {
 
   const body = html`
     <div class="card">
+      ${raw(profileAvatar(employee, 'info'))}
       <div class="section-title">
         <h2>${employee.name}</h2>
         ${raw(employee.active === false ? badge('Не работает', 'muted')
@@ -118,6 +120,7 @@ export default function employeeDetail(params) {
         <button class="btn btn--sm" data-act="loan">Выдать аванс</button>
         <button class="btn btn--sm btn--ghost" data-act="delete">Удалить</button>
         <button class="btn btn--sm btn--ghost" data-report>Отчёт PDF</button>
+        ${raw(photoButtons(employee))}
       </div>
     </div>
 
@@ -192,6 +195,7 @@ export default function employeeDetail(params) {
       });
       root.querySelector('[data-report]').onclick = () => openReport({ type: 'employee', id: employee.id });
       root.querySelector('[data-act="edit"]').onclick = () => forms.openEmployeeForm(employee.id, refresh);
+      bindPhoto(root, 'employees', employee, refresh);
       root.querySelector('[data-act="loan"]').onclick = () => forms.openLoanForm(employee.id, refresh);
       root.querySelector('[data-act="delete"]').onclick = async () => {
         const ok = await confirmDialog(`Удалить сотрудника «${employee.name}»? Его начисления будут удалены, а проведённые выплаты останутся в расходах.${

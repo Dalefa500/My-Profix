@@ -85,6 +85,10 @@ export const config = Object.freeze({
   // Как писать название в шапке: script — рукописным знаком (Line Design),
   // caps — прописными с разрядкой (как в логотипе Amber).
   wordmarkStyle: ['script', 'caps'].includes(env.BRAND_WORDMARK_STYLE) ? env.BRAND_WORDMARK_STYLE : 'script',
+  // Вид интерфейса: modern — обновлённый (главная с графиком, нижнее меню
+  // с кнопкой «+» посередине), classic — прежний. У Line Design по умолчанию
+  // обновлённый, у остальных компаний — прежний, пока его не включат.
+  ui: ['modern', 'classic'].includes(env.BRAND_UI) ? env.BRAND_UI : (DEFAULT ? 'modern' : 'classic'),
 });
 
 // Файл оформления компании (logo.svg, icon-192.png…) — первый найденный.
@@ -110,6 +114,7 @@ export function publicConfig() {
     color: config.color,
     storagePrefix: config.storagePrefix,
     wordmarkStyle: config.wordmarkStyle,
+    ui: config.ui,
     // Логотип для экрана входа (если он есть у компании).
     logo: brandFile('logo.svg') ? 'brand/logo.svg' : '',
   };

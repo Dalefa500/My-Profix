@@ -13,12 +13,18 @@ const FALLBACK = {
   color: '#910029',
   storagePrefix: 'studio-finance',
   wordmarkStyle: 'script',
+  ui: 'modern',
   logo: '',
 };
 
 const fromServer = (typeof window !== 'undefined' && window.__BRAND__) || {};
 
 export const BRAND = Object.freeze({ ...FALLBACK, ...fromServer });
+
+// Обновлённый вид интерфейса (главная с графиком, меню с «+» посередине).
+// Включается для компании на сервере; прежний вид остаётся у остальных.
+export const MODERN_UI = BRAND.ui === 'modern';
+if (typeof document !== 'undefined') document.documentElement.dataset.ui = MODERN_UI ? 'modern' : 'classic';
 
 // Рукописный шрифт знака умеет только латиницу. Название кириллицей
 // показываем обычным шрифтом, иначе буквы были бы разнобойными.

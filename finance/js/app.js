@@ -11,7 +11,7 @@ import { setRefresh } from './refresh.js';
 import { applyTheme } from './theme.js';
 import * as passkey from './passkey.js';
 import { ICONS, quickAction } from './icons.js';
-import { BRAND, WORDMARK_CLASS, mountLogo } from './brand.js';
+import { BRAND, WORDMARK_CLASS, MODERN_UI, mountLogo } from './brand.js';
 
 import dashboard from './views/dashboard.js';
 import projects from './views/projects.js';
@@ -31,14 +31,17 @@ const root = document.getElementById('app');
 let currentView = null;
 let backTarget = '';
 
-const TABS = [
+const ALL_TABS = [
   { href: '#/', label: 'Главная', icon: 'home', match: ['/'], view: () => dashboard },
   { href: '#/projects', label: 'Проекты', icon: 'folder', match: ['/projects', '/projects/:id'], view: () => projects },
-  { href: '#/employees', label: 'Сотрудники', icon: 'people', match: ['/employees', '/employees/:id'], view: () => employees },
-  { href: '#/clients', label: 'Клиенты', icon: 'client', match: ['/clients', '/clients/:id', '/barters'], view: () => clients },
-  { href: '#/finance', label: 'Финансы', icon: 'wallet', match: ['/finance', '/finance/:tab'], view: () => finance },
+  { href: '#/employees', label: MODERN_UI ? 'Команда' : 'Сотрудники', icon: 'people', match: ['/employees', '/employees/:id'], view: () => employees },
+  { href: '#/clients', label: 'Клиенты', icon: 'client', match: ['/clients', '/clients/:id', '/barters'], view: () => clients, more: true },
+  { href: '#/finance', label: 'Финансы', icon: 'wallet', match: ['/finance', '/finance/:tab'], view: () => finance, more: true },
   { href: '#/reports', label: 'Отчёты', icon: 'chart', match: ['/reports', '/reports/:period'], view: () => reports },
 ];
+// В обновлённом виде внизу четыре раздела и «+» посередине; клиенты
+// и финансы переезжают в меню «Ещё».
+const TABS = MODERN_UI ? ALL_TABS.filter((tab) => !tab.more) : ALL_TABS;
 
 // ------------------------------------------------------------------ вход
 
@@ -181,9 +184,10 @@ function shellHtml() {
       <div class="view" id="view"></div>
       <div class="view view--ghost" id="viewGhost" aria-hidden="true"></div>
     </main>
-    <button class="fab" data-quick aria-label="Быстрое действие">+</button>
+    ${raw(MODERN_UI ? '' : '<button class="fab" data-quick aria-label="Быстрое действие">+</button>')}
     <nav class="tabbar" data-brand="${state.settings.companyName || BRAND.companyName}">
-      ${raw(TABS.map((tab) => html`
+      ${raw(TABS.map((tab, index) => html`
+        ${raw(MODERN_UI && index === Math.floor(TABS.length / 2) ? `<button class="tabbar__plus" data-quick aria-label="Добавить">${ICONS.plus}</button>` : '')}
         <a class="tabbar__item" href="${tab.href}" data-tab="${tab.href}">
           ${raw(ICONS[tab.icon])}
           ${tab.label}
@@ -385,9 +389,12 @@ function renderView() {
   draft.innerHTML = result.body || '';
   host.replaceChildren(draft.content);
 
-  document.querySelector('[data-title]').textContent = result.title || '';
+  // Обновлённый вид: на главной вместо заголовка — приветствие по имени.
+  const greeting = MODERN_UI && result.greeting ? result.greeting : null;
+  document.body.classList.toggle('is-greeting', Boolean(greeting));
+  document.querySelector('[data-title]').textContent = greeting ? greeting.name : (result.title || '');
   const subtitle = document.querySelector('[data-subtitle]');
-  subtitle.textContent = result.subtitle || '';
+  subtitle.textContent = greeting ? greeting.hello : (result.subtitle || '');
   const back = document.querySelector('[data-back]');
   back.hidden = !result.back;
   // На внутренних экранах знак студии уступает место заголовку:
@@ -471,6 +478,9 @@ function openMoreMenu() {
   openSheet({
     title: 'Ещё',
     body: html`<div class="list">
+      ${raw(MODERN_UI ? html`
+      <a class="row" href="#/clients" data-close="1"><div class="row__main"><span class="row__title">Клиенты</span><span class="row__subtitle">Кто сколько заплатил и должен</span></div><span class="row__meta">›</span></a>
+      <a class="row" href="#/finance" data-close="1"><div class="row__main"><span class="row__title">Финансы</span><span class="row__subtitle">Все приходы и расходы</span></div><span class="row__meta">›</span></a>` : '')}
       <a class="row" href="#/payments" data-close="1"><div class="row__main"><span class="row__title">Платежи</span><span class="row__subtitle">Что получить и что выплатить</span></div><span class="row__meta">›</span></a>
       <a class="row" href="#/barters" data-close="1"><div class="row__main"><span class="row__title">Взаиморасчёты</span><span class="row__subtitle">Квартиры и машины в счёт работ</span></div><span class="row__meta">›</span></a>
       <a class="row" href="#/founders" data-close="1"><div class="row__main"><span class="row__title">Учредители</span><span class="row__subtitle">Вложения, долг студии, взятое себе</span></div><span class="row__meta">›</span></a>

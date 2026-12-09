@@ -5,6 +5,7 @@ import { getState } from '../store.js';
 import { clientFinance, barterTotals } from '../calc.js';
 import * as forms from '../forms.js';
 import { refresh } from '../refresh.js';
+import { rowAvatar } from '../photo.js';
 
 const filters = { query: '' };
 
@@ -19,6 +20,7 @@ export default function clients() {
     const finance = clientFinance(state, client.id);
     return html`
       <a class="row" href="#/clients/${client.id}">
+        ${raw(rowAvatar(client, 'good'))}
         <div class="row__main">
           <span class="row__title">${client.name}</span>
           <span class="row__subtitle">${plural(finance.projects.length, 'проект', 'проекта', 'проектов')}${client.phone ? ` · ${client.phone}` : ''}</span>

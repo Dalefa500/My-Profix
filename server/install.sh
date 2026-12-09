@@ -27,6 +27,8 @@
 #   BRAND_INITIALS    буквы значка вкладки браузера
 #   BRAND_COLOR       фирменный цвет, #rrggbb
 #   BRAND_WORDMARK_STYLE  script — рукописная надпись, caps — прописными с разрядкой
+#   BRAND_UI          modern — обновлённый вид (у line-design по умолчанию),
+#                     classic — прежний (по умолчанию у остальных компаний)
 #                     (логотип и иконки берутся из brands/<APP_SLUG>, если там есть)
 #   BOOTSTRAP_USERS   учётные записи первого запуска: логин:Имя:роль,...
 #                     роль admin (всё) или viewer (только просмотр)
@@ -271,10 +273,11 @@ env_line() {
   env_line BRAND_INITIALS "${BRAND_INITIALS:-}"
   env_line BRAND_COLOR "${BRAND_COLOR:-}"
   env_line BRAND_WORDMARK_STYLE "${BRAND_WORDMARK_STYLE:-}"
+  env_line BRAND_UI "${BRAND_UI:-}"
   env_line BOOTSTRAP_USERS "${BOOTSTRAP_USERS:-}"
   # Строки, дописанные вручную, сохраняем как есть.
   if [ -f "$ENV_FILE" ]; then
-    grep -Ev '^[[:space:]]*(#|$)|^(APP_SLUG|BRAND_DIR|COMPANY_NAME|BRAND_WORDMARK|BRAND_SUBTITLE|BRAND_TAGLINE|BRAND_INITIALS|BRAND_COLOR|BRAND_WORDMARK_STYLE|BOOTSTRAP_USERS)=' "$ENV_FILE" || true
+    grep -Ev '^[[:space:]]*(#|$)|^(APP_SLUG|BRAND_DIR|COMPANY_NAME|BRAND_WORDMARK|BRAND_SUBTITLE|BRAND_TAGLINE|BRAND_INITIALS|BRAND_COLOR|BRAND_WORDMARK_STYLE|BRAND_UI|BOOTSTRAP_USERS)=' "$ENV_FILE" || true
   fi
 } | write "$ENV_FILE"
 run chmod 640 "$ENV_FILE"

@@ -47,6 +47,9 @@ export const ICONS = {
   bell: svg(`
     <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.2.8 4.8 1.5 5.7.4.5 0 1.3-.7 1.3H5.7c-.7 0-1.1-.8-.7-1.3.7-.9 1.5-2.5 1.5-5.7Z" />
     <path d="M10 19.5a2.2 2.2 0 0 0 4 0" />`),
+  // Крупный «+» в нижнем меню обновлённого вида.
+  plus: svg('<path d="M12 5v14M5 12h14" />', 'stroke-width="2.4"'),
+  camera: svg('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" /><circle cx="12" cy="13" r="3.2" />', 'stroke-width="2"'),
   more: svg('<circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" /><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none" />'),
   back: svg('<path d="M14.5 5.5 8 12l6.5 6.5" />'),
 };

@@ -16,6 +16,7 @@ import { go, leave } from '../router.js';
 import { openReport } from '../report.js';
 import { openOperation } from '../operation.js';
 import { openBarterSheet } from '../barter.js';
+import { profileAvatar, photoButtons, bindPhoto } from '../photo.js';
 
 export default function clientDetail(params) {
   const state = getState();
@@ -32,6 +33,7 @@ export default function clientDetail(params) {
 
   const body = html`
     <div class="card">
+      ${raw(profileAvatar(client, 'good'))}
       <div class="section-title"><h2>${client.name}</h2></div>
       ${client.phone ? raw(html`<p class="muted"><a href="tel:${client.phone}">${client.phone}</a></p>`) : ''}
       ${client.email ? raw(html`<p class="muted">${client.email}</p>`) : ''}
@@ -40,6 +42,7 @@ export default function clientDetail(params) {
         <button class="btn btn--sm" data-act="edit">Изменить</button>
         <button class="btn btn--sm btn--ghost" data-act="delete">Удалить</button>
         <button class="btn btn--sm btn--ghost" data-report>Отчёт PDF</button>
+        ${raw(photoButtons(client))}
       </div>
     </div>
 
@@ -115,6 +118,7 @@ export default function clientDetail(params) {
         button.onclick = () => openBarterSheet(button.dataset.openBarter);
       });
       root.querySelector('[data-report]').onclick = () => openReport({ type: 'client', id: client.id });
+      bindPhoto(root, 'clients', client, refresh);
       root.querySelector('[data-act="edit"]').onclick = () => forms.openClientForm(client.id, refresh);
       root.querySelector('[data-act="add-project"]').onclick = () => forms.openProjectForm(null, (project) => {
         go(`#/projects/${project.id}`);
